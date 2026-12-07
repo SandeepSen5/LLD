@@ -1,0 +1,24 @@
+.pl {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: system-ui, sans-serif;
+}
+
+.pl-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.pl-card {
+  display: block;
+  padding: 12px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+}

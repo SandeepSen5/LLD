@@ -12,6 +12,7 @@ import KycFormPage from "./pages/kycForm/kycForm";
 import FormRerendersPage from "./pages/formRerenders/formRerenders";
 import ResponsiveGridPage from "./pages/responsiveGrid/responsiveGrid";
 import AutoSuggestPage from "./pages/autoSuggest/autoSuggest";
+import TabsPage from "./pages/tabs/tabs";
 import Login from "./pages/Login/login";
 import PrivateRoute from "./components/PrivateRoute";
 
@@ -77,7 +78,7 @@ function App() {
 
         <Route
           path="/star-rating"
-          element={
+          element={ 
             <PrivateRoute>
               <StarRatingPage />
             </PrivateRoute>
@@ -134,6 +135,15 @@ function App() {
           element={
             <PrivateRoute>
               <AutoSuggestPage />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/tabs"
+          element={
+            <PrivateRoute>
+              <TabsPage />
             </PrivateRoute>
           }
         />

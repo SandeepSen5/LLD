@@ -134,6 +134,6 @@ export default function AutoSuggestPage() {
         <b>Non-functional:</b> accessibility (ARIA combobox), caching, request cancellation, performance, error
         handling.
       </p>
-    </div>
+     </div>
   );
 }
