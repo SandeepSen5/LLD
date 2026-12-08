@@ -1,0 +1,41 @@
+/* Full-height page: header, middle row, footer stacked vertically */
+.hg-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.hg-header {
+  height: 60px;
+  background: tomato;
+}
+
+/* Middle row takes all remaining height, so the footer stays at the bottom */
+.hg-columns {
+  display: flex;
+  flex-grow: 1;
+}
+
+.hg-nav,
+.hg-aside {
+  width: 100px; /* fixed-width side columns */
+  flex-shrink: 0;
+}
+
+.hg-nav {
+  background: coral;
+}
+
+.hg-main {
+  flex-grow: 1; /* middle column fills the rest */
+  background: moccasin;
+}
+
+.hg-aside {
+  background: yellow;
+}
+
+.hg-footer {
+  height: 100px;
+  background: wheat;
+}

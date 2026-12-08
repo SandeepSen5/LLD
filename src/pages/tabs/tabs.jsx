@@ -1,80 +1,52 @@
-import { useId, useRef, useState } from "react";
+import { useState } from "react";
 
-// Each <Tabs> owns its own state, so multiple instances stay independent.
-// Only the active panel is rendered. useId keeps ARIA ids unique per instance.
+// State lives inside each Tabs, so every instance is independent.
 function Tabs({ items, defaultValue }) {
-  const [active, setActive] = useState(defaultValue ?? items[0]?.value);
-  const tabRefs = useRef([]);
-  const id = useId();
+  const [active, setActive] = useState(defaultValue ?? items[0].value);
 
-  const tabId = (value) => `${id}-tab-${value}`;
-  const panelId = (value) => `${id}-panel-${value}`;
-
-  // Arrow-key navigation (WAI-ARIA tabs pattern, automatic activation)
+  // Left/Right arrows move to the previous/next tab (wrapping around)
   const handleKeyDown = (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     const index = items.findIndex((item) => item.value === active);
-    let next;
-    if (e.key === "ArrowRight") next = (index + 1) % items.length;
-    else if (e.key === "ArrowLeft") next = (index - 1 + items.length) % items.length;
-    else if (e.key === "Home") next = 0;
-    else if (e.key === "End") next = items.length - 1;
-    else return;
-
-    e.preventDefault();
+    const step = e.key === "ArrowRight" ? 1 : -1;
+    const next = (index + step + items.length) % items.length;
     setActive(items[next].value);
-    tabRefs.current[next]?.focus();
+    e.currentTarget.children[next].focus(); // the tab buttons are the tablist's children
   };
 
-  const activeItem = items.find((item) => item.value === active);
-
   return (
-    <div style={{ marginBottom: 32 }}>
-      <div role="tablist" onKeyDown={handleKeyDown} style={{ display: "flex", gap: 4 }}>
-        {items.map(({ value, label }, i) => {
-          const isActive = value === active;
+    <div style={{ marginBottom: 24 }}>
+      <div role="tablist" onKeyDown={handleKeyDown}>
+        {items.map((item) => {
+          const isActive = item.value === active;
           return (
             <button
-              key={value}
-              ref={(el) => (tabRefs.current[i] = el)}
-              type="button"
+              key={item.value}
               role="tab"
-              id={tabId(value)}
               aria-selected={isActive}
-              aria-controls={panelId(value)}
-              tabIndex={isActive ? 0 : -1}
-              onClick={() => setActive(value)}
-              style={{
-                padding: "8px 16px",
-                background: "none",
-                border: "none",
-                borderBottom: `2px solid ${isActive ? "#2563eb" : "transparent"}`,
-                color: isActive ? "#2563eb" : "inherit",
-                fontWeight: isActive ? 600 : 400,
-                cursor: "pointer",
-              }}
+              tabIndex={isActive ? 0 : -1} // only the active tab is in the Tab order
+              onClick={() => setActive(item.value)}
+              style={{ color: isActive ? "blue" : "black" }}
             >
-              {label}
+              {item.label}
             </button>
           );
         })}
       </div>
 
-      {activeItem && (
-        <div
-          role="tabpanel"
-          id={panelId(activeItem.value)}
-          aria-labelledby={tabId(activeItem.value)}
-          tabIndex={0}
-          style={{ padding: "12px 0" }}
-        >
-          {activeItem.panel}
-        </div>
+      {/* Only the active panel is rendered */}
+      {items.map((item) =>
+        item.value === active ? (
+          <p key={item.value} role="tabpanel">
+            {item.panel}
+          </p>
+        ) : null
       )}
     </div>
   );
 }
 
-const techItems = [
+const items = [
   {
     value: "html",
     label: "HTML",
@@ -98,10 +70,7 @@ const techItems = [
 export default function TabsPage() {
   return (
     <div style={{ padding: 20 }}>
-      <h2>Tabs</h2>
-      {/* Two instances: different initial tabs, independent selection */}
-      <Tabs items={techItems} />
-      <Tabs items={techItems} defaultValue="css" />
+      <Tabs items={items} />
     </div>
   );
 }

@@ -13,6 +13,10 @@ import FormRerendersPage from "./pages/formRerenders/formRerenders";
 import ResponsiveGridPage from "./pages/responsiveGrid/responsiveGrid";
 import AutoSuggestPage from "./pages/autoSuggest/autoSuggest";
 import TabsPage from "./pages/tabs/tabs";
+import HolyGrailPage from "./pages/holyGrail/holyGrail";
+import JobBoardPage from "./pages/jobBoard/jobBoard";
+import TodoListPage from "./pages/todoList/todoList";
+import AutocompletePage from "./pages/autocomplete/autocomplete";
 import Login from "./pages/Login/login";
 import PrivateRoute from "./components/PrivateRoute";
 
@@ -144,6 +148,42 @@ function App() {
           element={
             <PrivateRoute>
               <TabsPage />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/holy-grail"
+          element={
+            <PrivateRoute>
+              <HolyGrailPage />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/job-board"
+          element={
+            <PrivateRoute>
+              <JobBoardPage />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/todo-list"
+          element={
+            <PrivateRoute>
+              <TodoListPage />
+            </PrivateRoute>
+          }
+        />
+
+        <Route
+          path="/autocomplete"
+          element={
+            <PrivateRoute>
+              <AutocompletePage />
             </PrivateRoute>
           }
         />
